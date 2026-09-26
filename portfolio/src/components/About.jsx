@@ -17,6 +17,7 @@ export default function About() {
   return (
     <section
       id="top"
+      className="about-hero"
       style={{
         position: 'relative',
         minHeight: '100vh',
@@ -46,7 +47,7 @@ export default function About() {
         ))}
       </div>
 
-      <div style={{ position: 'relative', padding: '0 6vw 5.5rem', maxWidth: '900px' }}>
+      <div className="about-content" style={{ position: 'relative', padding: '0 6vw 5.5rem', maxWidth: '900px' }}>
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -61,6 +62,7 @@ export default function About() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1 }}
+          className="about-courses"
           style={{
             fontFamily: 'var(--font-display)',
             fontWeight: 500,

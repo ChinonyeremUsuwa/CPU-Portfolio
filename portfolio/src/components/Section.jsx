@@ -4,13 +4,14 @@ export default function Section({ id, eyebrow, title, children, dark = false }) 
   return (
     <section
       id={id}
+      className="content-section"
       style={{
         padding: '6.5rem 6vw',
         background: dark ? 'var(--navy)' : 'var(--parchment)',
         color: dark ? 'var(--parchment)' : 'var(--ink)',
       }}
     >
-      <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+      <div className="section-inner" style={{ maxWidth: '1100px', margin: '0 auto' }}>
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}

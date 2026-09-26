@@ -12,7 +12,7 @@ export default function Contact() {
     >
       <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
         <HexMotif size={30} stroke="var(--coral)" style={{ marginBottom: '1.4rem' }} />
-        <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap', fontFamily: 'var(--font-mono)', fontSize: '0.85rem' }}>
+        <div className="contact-links" style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap', fontFamily: 'var(--font-mono)', fontSize: '0.85rem' }}>
           <a href="mailto:preciouschinonye315@gmail.com" style={{ color: 'var(--coral)', textDecoration: 'none' }}>
             preciouschinonye315@gmail.com
           </a>

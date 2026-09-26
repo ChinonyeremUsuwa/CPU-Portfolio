@@ -14,15 +14,30 @@ const LINKS = [
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    const closeOnDesktop = () => {
+      if (window.innerWidth > 900) setMenuOpen(false);
+    };
+
     window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('keydown', closeOnEscape);
+    window.addEventListener('resize', closeOnDesktop);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('keydown', closeOnEscape);
+      window.removeEventListener('resize', closeOnDesktop);
+    };
   }, []);
 
   return (
     <nav
+      className={`site-nav${menuOpen ? ' is-open' : ''}`}
       style={{
         position: 'fixed',
         top: 0,
@@ -45,7 +60,17 @@ export default function Nav() {
           C.P. USUWA
         </span>
       </a>
-      <div style={{ display: 'flex', gap: '1.8rem' }} className="nav-links">
+      <button
+        type="button"
+        className="nav-toggle"
+        aria-controls="primary-navigation"
+        aria-expanded={menuOpen}
+        aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+        onClick={() => setMenuOpen((open) => !open)}
+      >
+        <span className="nav-toggle-lines" aria-hidden="true" />
+      </button>
+      <div id="primary-navigation" style={{ display: 'flex', gap: '1.8rem' }} className={`nav-links${menuOpen ? ' is-open' : ''}`}>
         {LINKS.map((l) => (
           <a
             key={l.href}
@@ -59,6 +84,7 @@ export default function Nav() {
               opacity: 0.75,
             }}
             className="nav-link"
+            onClick={() => setMenuOpen(false)}
           >
             {l.label}
           </a>

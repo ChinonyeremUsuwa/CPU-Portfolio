@@ -102,7 +102,7 @@ const WORK_PHOTOS = [
 export default function Work() {
   return (
     <Section id="work" eyebrow="Bench to Boardroom" title="Professional Work" dark>
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(220px, 0.72fr) minmax(0, 1.7fr)', gap: '1.6rem', alignItems: 'start' }}>
+      <div className="work-layout" style={{ display: 'grid', gridTemplateColumns: 'minmax(220px, 0.72fr) minmax(0, 1.7fr)', gap: '1.6rem', alignItems: 'start' }}>
         <motion.aside
           initial={{ opacity: 0, x: -18 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -115,6 +115,7 @@ export default function Work() {
             borderTop: '2px solid var(--coral)',
             background: 'var(--navy-deep)',
           }}
+          className="work-profile"
         >
           <img
             src={workProfile}
@@ -167,9 +168,10 @@ export default function Work() {
           </div>
         </motion.aside>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.6rem' }}>
+        <div className="work-cards" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.6rem' }}>
           {ITEMS.map((it, i) => (
             <motion.div
+              className="work-card"
               key={it.id}
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -223,7 +225,7 @@ export default function Work() {
           <p className="mono-label" style={{ margin: 0, color: 'var(--coral)' }}>Field moments</p>
           <p style={{ margin: 0, fontSize: '0.82rem', opacity: 0.58 }}>A practice grounded in people</p>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
+        <div className="work-photo-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
           {WORK_PHOTOS.map((photo, i) => (
             <motion.figure
               key={photo.src}

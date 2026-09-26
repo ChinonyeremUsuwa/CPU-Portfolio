@@ -93,6 +93,7 @@ export default function Certifications() {
   return (
     <Section id="certifications" eyebrow="Verified Competencies" title="Certifications & Credentials">
       <div
+        className="certificate-grid"
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
@@ -125,6 +126,7 @@ export default function Certifications() {
           >
             <div style={{ position: 'relative', height: '180px', padding: '0.75rem', background: 'rgba(22,33,31,0.08)', borderBottom: '1px solid rgba(22,33,31,0.12)' }}>
               <img
+                className="certificate-image"
                 src={c.image}
                 alt={`${c.title} certificate`}
                 style={{ width: '100%', height: '100%', display: 'block', objectFit: 'contain' }}
@@ -148,7 +150,7 @@ export default function Certifications() {
                 View scan
               </span>
             </div>
-            <div style={{ padding: '1.2rem 1.3rem 1.35rem' }}>
+            <div className="certificate-card-body" style={{ padding: '1.2rem 1.3rem 1.35rem' }}>
               <p className="mono-label" style={{ marginBottom: '0.6rem' }}>{c.year}</p>
               <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', fontWeight: 600, marginBottom: '0.35rem', lineHeight: 1.3 }}>
                 {c.title}
@@ -161,6 +163,7 @@ export default function Certifications() {
       </div>
 
       <div
+        className="impact-grid"
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
@@ -178,6 +181,7 @@ export default function Certifications() {
             borderTop: '2px solid var(--sage)',
             background: 'rgba(124,152,133,0.12)',
           }}
+          className="impact-card"
         >
           <p className="mono-label" style={{ marginBottom: '0.7rem' }}>SDG 3 / Good health & well-being</p>
           <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem', fontWeight: 600, lineHeight: 1.2, marginBottom: '0.75rem' }}>
@@ -199,6 +203,7 @@ export default function Certifications() {
             borderTop: '2px solid var(--coral)',
             background: 'rgba(235,115,91,0.1)',
           }}
+          className="impact-card"
         >
           <div style={{ position: 'absolute', top: '1rem', right: '1rem', opacity: 0.8 }}>
             <HexMotif size={54} stroke="var(--coral)" />
@@ -216,6 +221,7 @@ export default function Certifications() {
       <AnimatePresence>
         {selectedCertificate && (
           <motion.div
+            className="certificate-backdrop"
             role="presentation"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -235,6 +241,7 @@ export default function Certifications() {
             }}
           >
             <motion.div
+              className="certificate-modal"
               role="dialog"
               aria-modal="true"
               aria-labelledby="certificate-modal-title"
@@ -254,6 +261,7 @@ export default function Certifications() {
               }}
             >
               <button
+                className="certificate-modal-close"
                 type="button"
                 onClick={() => setSelectedCertificate(null)}
                 aria-label="Close certificate viewer"

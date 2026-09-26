@@ -87,6 +87,7 @@ export default function Education() {
         )}
         {STAGES.map((s, i) => (
           <motion.div
+            className="education-stage"
             key={s.place}
             initial={{ opacity: 0, x: -16 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -101,6 +102,7 @@ export default function Education() {
             }}
           >
             <div
+              className="education-node"
               ref={i === 0 ? firstNodeRef : i === STAGES.length - 1 ? lastNodeRef : undefined}
               style={{ width: '28px', height: '28px' }}
             >

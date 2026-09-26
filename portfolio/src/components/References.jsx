@@ -59,6 +59,7 @@ export default function References() {
               />
             </a>
             <figcaption
+              className="reference-caption"
               style={{
                 display: 'grid',
                 gridTemplateColumns: 'minmax(180px, 0.7fr) minmax(0, 1.3fr)',

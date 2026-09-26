@@ -63,6 +63,7 @@ export default function Leisure() {
   return (
     <Section id="leisure" eyebrow="Off the Clock" title="Leisure, Interests & the Occasional Goofy Moment">
       <div
+        className="leisure-photo-grid"
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
@@ -131,6 +132,7 @@ export default function Leisure() {
       </div>
 
       <div
+        className="leisure-split"
         style={{
           display: 'grid',
           gridTemplateColumns: 'minmax(220px, 0.85fr) minmax(0, 1.5fr)',
@@ -146,7 +148,7 @@ export default function Leisure() {
             I am Precious, a woman, determined to make my mark in this world and I am passionate about saving lives
           </p>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '1.5rem' }}>
+        <div className="leisure-items-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '1.5rem' }}>
           {ITEMS.map((it, i) => (
             <motion.div
               key={it.label}

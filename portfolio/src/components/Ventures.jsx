@@ -29,7 +29,7 @@ const VENTURES = [
 export default function Ventures() {
   return (
     <Section id="ventures" eyebrow="Beyond the Bench" title="Ventures & Social Impact">
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.8rem' }}>
+      <div className="ventures-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.8rem' }}>
         {VENTURES.map((v, i) => (
           <motion.div
             key={v.name}
@@ -44,6 +44,7 @@ export default function Ventures() {
             }}
           >
             <div
+              className="venture-media"
               style={{
                 display: 'grid',
                 placeItems: 'center',

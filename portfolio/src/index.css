@@ -34,7 +34,18 @@ body {
   overflow-x: hidden;
 }
 
-a { color: inherit; }
+a {
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+button {
+  min-width: 0;
+}
+
+img {
+  max-width: 100%;
+}
 
 :focus-visible {
   outline: 2px solid var(--coral);
@@ -52,4 +63,239 @@ a { color: inherit; }
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--coral);
+}
+
+.nav-toggle {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .site-nav {
+    padding: 1rem 5vw !important;
+  }
+
+  .site-nav.is-open {
+    background: rgba(246, 241, 231, 0.96) !important;
+    backdrop-filter: blur(10px);
+  }
+
+  .nav-toggle {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.4rem;
+    padding: 0.55rem;
+    border: 1px solid rgba(22, 33, 31, 0.18);
+    border-radius: 3px;
+    color: var(--ink);
+    background: rgba(246, 241, 231, 0.6);
+    cursor: pointer;
+  }
+
+  .nav-toggle-lines,
+  .nav-toggle-lines::before,
+  .nav-toggle-lines::after {
+    display: block;
+    width: 1.05rem;
+    height: 1px;
+    background: currentColor;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+
+  .nav-toggle-lines {
+    position: relative;
+  }
+
+  .nav-toggle-lines::before,
+  .nav-toggle-lines::after {
+    position: absolute;
+    left: 0;
+    content: '';
+  }
+
+  .nav-toggle-lines::before { top: -0.32rem; }
+  .nav-toggle-lines::after { top: 0.32rem; }
+
+  .nav-toggle[aria-expanded='true'] .nav-toggle-lines {
+    background: transparent;
+  }
+
+  .nav-toggle[aria-expanded='true'] .nav-toggle-lines::before {
+    transform: translateY(0.32rem) rotate(45deg);
+  }
+
+  .nav-toggle[aria-expanded='true'] .nav-toggle-lines::after {
+    transform: translateY(-0.32rem) rotate(-45deg);
+  }
+
+  .nav-links {
+    display: none !important;
+  }
+
+  .nav-links.is-open {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: flex !important;
+    flex-direction: column;
+    gap: 0 !important;
+    padding: 0.45rem 5vw 0.8rem;
+    background: rgba(246, 241, 231, 0.97);
+    border-bottom: 1px solid rgba(22, 33, 31, 0.12);
+    box-shadow: 0 14px 30px rgba(22, 33, 31, 0.08);
+  }
+
+  .nav-links .nav-link {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(22, 33, 31, 0.1);
+    font-size: 0.86rem !important;
+  }
+
+  .nav-links .nav-link:last-child {
+    border-bottom: 0;
+  }
+
+  .content-section {
+    padding: 5rem 5vw !important;
+  }
+
+  .about-hero {
+    min-height: 100svh !important;
+  }
+
+  .about-content {
+    width: 100%;
+    max-width: none !important;
+    padding: 0 5vw 4rem !important;
+  }
+
+  .about-courses {
+    gap: 0.75rem 1.15rem !important;
+    margin-top: 1.8rem !important;
+    line-height: 1.4;
+  }
+
+  .work-layout,
+  .leisure-split,
+  .reference-caption {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1.5rem !important;
+  }
+
+  .work-profile {
+    min-height: 390px !important;
+  }
+
+  .work-cards,
+  .work-photo-grid,
+  .leisure-photo-grid,
+  .certificate-grid,
+  .impact-grid,
+  .ventures-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .leisure-items-grid {
+    gap: 1.2rem !important;
+  }
+
+  .venture-media {
+    min-height: 270px !important;
+  }
+
+  .contact-links {
+    flex-direction: column !important;
+    align-items: flex-start;
+    gap: 0.9rem !important;
+    font-size: 0.78rem !important;
+  }
+
+  .certificate-backdrop {
+    padding: 0.75rem !important;
+  }
+
+  .certificate-modal {
+    max-height: calc(100dvh - 1.5rem) !important;
+    padding: 0.65rem !important;
+  }
+
+  .certificate-modal-close {
+    top: 0.45rem !important;
+    right: 0.45rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .mono-label {
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+  }
+
+  .about-content h1 {
+    font-size: clamp(2.2rem, 12vw, 3.3rem) !important;
+  }
+
+  .about-content > p:nth-of-type(2) {
+    font-size: 1rem !important;
+    line-height: 1.55 !important;
+  }
+
+  .education-stage {
+    grid-template-columns: 24px minmax(0, 1fr) !important;
+    gap: 0.9rem !important;
+  }
+
+  .education-node {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  .education-node svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .work-profile {
+    min-height: 330px !important;
+  }
+
+  .work-card,
+  .impact-card {
+    padding: 1.15rem !important;
+  }
+
+  .venture-media {
+    min-height: 220px !important;
+  }
+
+  .certificate-image {
+    height: 145px !important;
+  }
+
+  .certificate-card-body {
+    padding: 1rem !important;
+  }
+
+  .certificate-modal h3 {
+    font-size: 1.1rem !important;
+    padding-right: 2rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .content-section {
+    padding-right: 4vw !important;
+    padding-left: 4vw !important;
+  }
+
+  .about-content {
+    padding-right: 4vw !important;
+    padding-left: 4vw !important;
+  }
+
+  .work-photo-grid,
+  .leisure-photo-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
 }
