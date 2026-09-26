@@ -8,17 +8,10 @@ npm install
 npm run dev
 ```
 
-## Add your lab photo
-1. Put your image at `src/assets/lab-photo.jpg`
-2. Open `src/components/About.jsx`
-3. Add near the top: `import labPhoto from '../assets/lab-photo.jpg';`
-4. Replace the `background:` line in the section style with:
-```
-background: `linear-gradient(180deg, rgba(8,25,24,0.35) 0%, rgba(8,25,24,0.75) 65%, var(--navy-deep) 100%), url(${labPhoto})`,
-backgroundSize: 'cover',
-backgroundPosition: 'center',
-```
-5. Delete the "[ lab photo placeholder ]" div in the same file.
+## Lab photo
+
+The hero section uses `src/assets/lab-photo.jpg` as its background image, with a dark
+gradient overlay to keep the text readable.
 
 ## Add certification PDFs / docs
 Drop files into `public/certs/`, then reference them in

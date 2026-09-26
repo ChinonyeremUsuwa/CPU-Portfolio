@@ -12,23 +12,18 @@ export default function Contact() {
     >
       <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
         <HexMotif size={30} stroke="var(--coral)" style={{ marginBottom: '1.4rem' }} />
-        <h2
-          style={{
-            fontFamily: 'var(--font-display)',
-            fontWeight: 500,
-            fontSize: 'clamp(1.6rem, 4vw, 2.4rem)',
-            marginBottom: '1.4rem',
-            maxWidth: '600px',
-          }}
-        >
-          Let's talk research, laboratories, or the next scholarship deadline.
-        </h2>
         <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap', fontFamily: 'var(--font-mono)', fontSize: '0.85rem' }}>
-          <a href="mailto:youremail@example.com" style={{ color: 'var(--coral)', textDecoration: 'none' }}>
-            youremail@example.com
+          <a href="mailto:preciouschinonye315@gmail.com" style={{ color: 'var(--coral)', textDecoration: 'none' }}>
+            preciouschinonye315@gmail.com
           </a>
-          <a href="https://linkedin.com/in/yourprofile" style={{ color: 'var(--parchment-dim)', textDecoration: 'none' }}>
+          <a href="https://www.linkedin.com/in/precious-usuwa/" target="_blank" rel="noreferrer" style={{ color: 'var(--parchment-dim)', textDecoration: 'none' }}>
             LinkedIn
+          </a>
+          <a href="tel:+2349069768776" style={{ color: 'var(--parchment-dim)', textDecoration: 'none' }}>
+            Phone: +2349069768776
+          </a>
+          <a href="https://wa.me/2348182013221" target="_blank" rel="noreferrer" style={{ color: 'var(--parchment-dim)', textDecoration: 'none' }}>
+            WhatsApp: +2348182013221
           </a>
           <span style={{ color: 'var(--parchment-dim)' }}>Lagos, Nigeria</span>
         </div>

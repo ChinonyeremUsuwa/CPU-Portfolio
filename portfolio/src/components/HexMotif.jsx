@@ -1,6 +1,3 @@
-// A single benzene-ring style hexagon, used as a recurring structural
-// mark that literally traces the "reaction pathway" of the page —
-// each section is a node, connected by bonds (see .connector-line).
 export default function HexMotif({ size = 28, stroke = 'var(--coral)', filled = false, style = {} }) {
   return (
     <svg
@@ -15,6 +12,15 @@ export default function HexMotif({ size = 28, stroke = 'var(--coral)', filled = 
         fill={filled ? stroke : 'none'}
         stroke={stroke}
         strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M10,11.5 V28.5 L20,34.2 L30,28.5 V11.5"
+        fill="none"
+        stroke={filled ? 'var(--parchment)' : stroke}
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );

@@ -1,13 +1,17 @@
 import { motion } from 'framer-motion';
 import HexMotif from './HexMotif';
+import labPhoto from '../assets/lab-photo.jpg';
 
-// ─────────────────────────────────────────────────────────────────
-// LAB PHOTO PLACEHOLDER
-// To use your real photo: drop the image file into /src/assets/
-// (e.g. lab-photo.jpg), then replace the `background` line below with:
-//   background: `linear-gradient(180deg, rgba(8,25,24,0.55), rgba(8,25,24,0.88)), url(${labPhoto})`
-// after adding: import labPhoto from '../assets/lab-photo.jpg';
-// ─────────────────────────────────────────────────────────────────
+const COURSE_INTERESTS = [
+  'Biotechnology',
+  'Clinical Biochemistry',
+  'Genetics and Genetic Engineering',
+  'Molecular Biology',
+  'Bio-Membranes',
+  'Enzymology',
+  'Pharmacological Biochemistry',
+  'Toxicology',
+];
 
 export default function About() {
   return (
@@ -20,28 +24,12 @@ export default function About() {
         alignItems: 'flex-end',
         color: 'var(--parchment)',
         background:
-          'linear-gradient(180deg, rgba(8,25,24,0.35) 0%, rgba(8,25,24,0.72) 65%, var(--navy-deep) 100%), repeating-linear-gradient(135deg, #16302e 0px, #16302e 2px, #0e2624 2px, #0e2624 60px)',
+          `linear-gradient(180deg, rgba(8,25,24,0.35) 0%, rgba(8,25,24,0.72) 65%, var(--navy-deep) 100%), url(${labPhoto})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
         overflow: 'hidden',
       }}
     >
-      {/* Placeholder marker so it's obvious this is a stand-in */}
-      <div
-        style={{
-          position: 'absolute',
-          top: '1.2rem',
-          right: '1.2rem',
-          fontFamily: 'var(--font-mono)',
-          fontSize: '0.65rem',
-          letterSpacing: '0.1em',
-          color: 'rgba(246,241,231,0.55)',
-          border: '1px dashed rgba(246,241,231,0.35)',
-          padding: '0.3rem 0.6rem',
-          borderRadius: '3px',
-        }}
-      >
-        [ lab photo placeholder — swap in /src/assets ]
-      </div>
-
       {/* Ambient hex field */}
       <div style={{ position: 'absolute', inset: 0, opacity: 0.12, pointerEvents: 'none' }}>
         {Array.from({ length: 10 }).map((_, i) => (
@@ -66,7 +54,7 @@ export default function About() {
           className="mono-label"
           style={{ marginBottom: '1.1rem' }}
         >
-          Biochemist · Laboratory Quality Science · Lagos, Nigeria
+          Biochemist · Laboratory Operations and Quality Management · Lagos, Nigeria
         </motion.p>
 
         <motion.h1
@@ -98,9 +86,7 @@ export default function About() {
             lineHeight: 1.55,
           }}
         >
-          I trace molecules to understand disease, and I build the systems that let laboratories
-          trust their own results. Between a pipette and a policy document, the work is the same:
-          reduce uncertainty, one careful measurement at a time.
+          I care about making science work better, reliable and useful to people. My work is driven by a desire to reduce gaps, strengthen systems, and create environments where every result can be trusted and every process can lead to better outcomes. I’m curious by nature, deliberate in my work, and passionate about turning knowledge into meaningful impact.
         </motion.p>
 
         <motion.div
@@ -117,9 +103,9 @@ export default function About() {
             flexWrap: 'wrap',
           }}
         >
-          <span>CGPA 4.78/5.0 · 1st Class</span>
-          <span>Top 3% · Rank 4/140</span>
-          <span>University of Lagos</span>
+          {COURSE_INTERESTS.map((course) => (
+            <span key={course}>{course}</span>
+          ))}
         </motion.div>
       </div>
     </section>
